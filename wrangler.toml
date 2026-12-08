@@ -1,18 +1,18 @@
-name = "nexora-technologies-koppa"
+name = "nexora"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "dist"
 
-# Optional CLI configuration when deploying via `wrangler pages deploy`:
-# In the Cloudflare Pages Dashboard, bind:
-#   1. D1 database binding name: DB
-#   2. R2 bucket binding name (optional): UPLOADS
-#   3. Environment secrets: ADMIN_USERNAME = "nexora", ADMIN_PASSWORD = "<your-password>"
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "nexora-db"
-# database_id = "YOUR_D1_DATABASE_ID"
-#
+[[d1_databases]]
+binding = "DB"
+database_name = "nexora-db"
+database_id = "d70b5ad6-43ba-436e-b5c1-5bf74ba94291"
+
+# Optional R2 bucket binding for uploaded media:
 # [[r2_buckets]]
 # binding = "UPLOADS"
 # bucket_name = "nexora-uploads"
+#
+# Configure secrets in Cloudflare Pages Settings -> Environment Variables (never commit secrets):
+#   ADMIN_USERNAME = "nexora"
+#   ADMIN_PASSWORD = "<your-password>"
+
