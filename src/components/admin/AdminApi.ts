@@ -21,13 +21,27 @@ async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T>
     headers,
   });
 
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
+  const contentType = res.headers.get('content-type') || '';
+  const isJson = contentType.includes('application/json');
+  const data = (isJson ? await res.json().catch(() => ({})) : {}) as T & {
+    error?: string;
+  };
   if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status})`) as Error & {
+    const message =
+      data.error ||
+      (!isJson
+        ? `Server returned HTTP ${res.status} (${url} did not return JSON). Ensure Cloudflare Pages Functions are deployed.`
+        : `Request failed (${res.status})`);
+    const err = new Error(message) as Error & {
       status?: number;
     };
     err.status = res.status;
     throw err;
+  }
+  if (!isJson) {
+    throw new Error(
+      `API endpoint ${url} returned non-JSON content. Ensure Cloudflare Pages Functions (/functions) are deployed.`
+    );
   }
   return data;
 }

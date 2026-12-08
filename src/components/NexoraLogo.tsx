@@ -1,10 +1,14 @@
 import { useState } from 'react';
 
+export const DEFAULT_LOGO_URL =
+  '/assets/aistudio/WhatsApp_Image_2026-12-07_at_6.01.22_PM_2f091f81.jpeg';
+
 interface NexoraLogoProps {
   logoUrl?: string;
   compact?: boolean;
   darkSurface?: boolean;
   showSubtext?: boolean;
+  size?: 'md' | 'lg';
 }
 
 export function NexoraLogo({
@@ -12,22 +16,30 @@ export function NexoraLogo({
   compact = false,
   darkSurface = true,
   showSubtext = true,
+  size = 'md',
 }: NexoraLogoProps) {
   const [imgError, setImgError] = useState(false);
 
-  const showCustomImage = Boolean(logoUrl && !imgError);
+  const effectiveLogoUrl = logoUrl.trim() || DEFAULT_LOGO_URL;
+  const showImage = Boolean(effectiveLogoUrl && !imgError);
+  const boxClass = size === 'lg' ? 'h-14 w-14 rounded-2xl' : 'h-10 w-10 rounded-xl';
+  const innerRadius = size === 'lg' ? 'rounded-[15px]' : 'rounded-[11px]';
 
   return (
     <div className="flex items-center gap-3 min-w-0">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-500 p-[1px] shadow-md shadow-blue-950/30">
-        <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#07142B] overflow-hidden">
-          {showCustomImage ? (
+      <div
+        className={`relative flex ${boxClass} shrink-0 items-center justify-center bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-400 p-[1px] shadow-md shadow-blue-950/40`}
+      >
+        <div
+          className={`flex h-full w-full items-center justify-center ${innerRadius} bg-[#040B1A] overflow-hidden`}
+        >
+          {showImage ? (
             <img
-              src={logoUrl}
+              src={effectiveLogoUrl}
               alt="NEXORA TECHNOLOGIES KOPPA Logo"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="h-full w-full object-contain p-1"
+              className="h-full w-full object-cover"
             />
           ) : (
             <svg
@@ -37,19 +49,6 @@ export function NexoraLogo({
               className="h-7 w-7"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient id="nexoraMarkGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#60A5FA" />
-                  <stop offset="55%" stopColor="#2563EB" />
-                  <stop offset="100%" stopColor="#38BDF8" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M20 3L34.7 11.5V28.5L20 37L5.3 28.5V11.5L20 3Z"
-                stroke="url(#nexoraMarkGrad)"
-                strokeWidth="2"
-                fill="rgba(37, 99, 235, 0.12)"
-              />
               <path
                 d="M13 27V13L27 27V13"
                 stroke="#FFFFFF"
@@ -57,8 +56,6 @@ export function NexoraLogo({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="13" cy="13" r="2" fill="#38BDF8" />
-              <circle cx="27" cy="27" r="2" fill="#60A5FA" />
             </svg>
           )}
         </div>

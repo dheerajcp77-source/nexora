@@ -22,7 +22,11 @@ export function sanitizeHttpUrl(raw: string): string {
 export function isSafeAssetUrl(raw: string): boolean {
   const trimmed = raw.trim();
   if (!trimmed) return true;
-  if (trimmed.startsWith('/uploads/') || trimmed.startsWith('/src/assets/')) {
+  if (
+    trimmed.startsWith('/uploads/') ||
+    trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/assets/')
+  ) {
     return !trimmed.includes('..');
   }
   try {

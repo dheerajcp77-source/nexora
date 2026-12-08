@@ -131,4 +131,6 @@ export interface AdminAuthStatus {
   authenticated: boolean;
   setupRequired: boolean;
   usernameHint: string;
+  dbConfigured?: boolean;
+  notice?: string;
 }

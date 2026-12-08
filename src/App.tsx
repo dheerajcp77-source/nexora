@@ -18,8 +18,12 @@ function AdminRouteView({ onBackToSite }: { onBackToSite: () => void }) {
       const status = await fetchAuthStatus();
       setAuthStatus(status);
       setError('');
-    } catch {
-      setError('Unable to reach authentication server.');
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Unable to reach authentication server.'
+      );
     }
   }, []);
 
@@ -33,13 +37,22 @@ function AdminRouteView({ onBackToSite }: { onBackToSite: () => void }) {
       <div className="min-h-screen bg-[#061024] flex items-center justify-center p-6 text-white">
         <div className="rounded-2xl border border-red-400/30 bg-slate-900 p-6 max-w-md text-center space-y-4">
           <p className="text-sm text-red-200">{error}</p>
-          <button
-            type="button"
-            onClick={refreshAuth}
-            className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
-          >
-            Retry
-          </button>
+          <div className="flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={refreshAuth}
+              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className="rounded-xl border border-blue-500/40 px-4 py-2 text-sm font-medium text-blue-200"
+            >
+              Back to Site
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -57,6 +70,8 @@ function AdminRouteView({ onBackToSite }: { onBackToSite: () => void }) {
     return (
       <AdminLogin
         setupRequired={authStatus.setupRequired}
+        dbConfigured={authStatus.dbConfigured !== false}
+        notice={authStatus.notice}
         onAuthenticated={refreshAuth}
         onBackToSite={onBackToSite}
       />

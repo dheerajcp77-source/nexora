@@ -36,7 +36,7 @@ export function HeroSection({
           {/* Left Column: Brand, Headline, Subheading, CTAs */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-3.5">
-              <NexoraLogo logoUrl={logoUrl} compact={true} darkSurface={true} />
+              <NexoraLogo logoUrl={logoUrl} compact={true} darkSurface={true} size="lg" />
               <div className="min-w-0">
                 <p className="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-blue-300 uppercase">
                   {home.brandName}

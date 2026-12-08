@@ -456,6 +456,15 @@ function base64ToUint8Array(base64: string): Uint8Array {
 }
 
 export async function onRequest(context: PagesContext): Promise<Response> {
+  try {
+    return await handleApiRequest(context);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Internal server error';
+    return jsonResponse({ error: message }, 500);
+  }
+}
+
+async function handleApiRequest(context: PagesContext): Promise<Response> {
   const { request: req, env } = context;
   const url = new URL(req.url);
   const route = url.pathname.replace(/^\/api/, '') || '/';
@@ -468,6 +477,28 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     }
     await ensureD1SchemaAndSeed(env.DB);
     return jsonResponse(await getD1SiteData(env.DB, false));
+  }
+
+  // Auth status: always returns structured JSON even before D1 is bound
+  if (route === '/admin/auth-status' && method === 'GET') {
+    if (!env.DB) {
+      return jsonResponse({
+        authenticated: false,
+        setupRequired: false,
+        usernameHint: getAuthorizedUsername(env),
+        dbConfigured: false,
+        notice:
+          'Bind a Cloudflare D1 database named DB in Cloudflare Pages Settings -> Functions -> D1 database bindings, then redeploy.',
+      });
+    }
+    await ensureD1SchemaAndSeed(env.DB);
+    const user = await getAuthenticatedAdminD1(req, env.DB);
+    return jsonResponse({
+      authenticated: Boolean(user),
+      setupRequired: await isSetupRequiredD1(env.DB, env),
+      usernameHint: getAuthorizedUsername(env),
+      dbConfigured: true,
+    });
   }
 
   if (!env.DB) {
@@ -511,16 +542,6 @@ export async function onRequest(context: PagesContext): Promise<Response> {
       },
       201
     );
-  }
-
-  // Auth status
-  if (route === '/admin/auth-status' && method === 'GET') {
-    const user = await getAuthenticatedAdminD1(req, db);
-    return jsonResponse({
-      authenticated: Boolean(user),
-      setupRequired: await isSetupRequiredD1(db, env),
-      usernameHint: getAuthorizedUsername(env),
-    });
   }
 
   // One-time owner password setup

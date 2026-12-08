@@ -106,6 +106,7 @@ async function startServer() {
       authenticated: Boolean(adminUser),
       setupRequired: isSetupRequired(),
       usernameHint: 'nexora',
+      dbConfigured: true,
     });
   });
 

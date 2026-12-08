@@ -6,12 +6,16 @@ import { loginAdmin, setupOwnerPassword } from './AdminApi';
 
 interface AdminLoginProps {
   setupRequired: boolean;
+  dbConfigured?: boolean;
+  notice?: string;
   onAuthenticated: () => void;
   onBackToSite: () => void;
 }
 
 export function AdminLogin({
   setupRequired,
+  dbConfigured = true,
+  notice,
   onAuthenticated,
   onBackToSite,
 }: AdminLoginProps) {
@@ -91,6 +95,14 @@ export function AdminLogin({
               </p>
             </div>
           </div>
+
+          {!dbConfigured && (
+            <div className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 leading-relaxed">
+              <strong>Database setup needed:</strong>{' '}
+              {notice ||
+                'Bind a Cloudflare D1 database with binding name DB in Cloudflare Pages Settings -> Functions -> D1 database bindings, then retry a deployment.'}
+            </div>
+          )}
 
           {setupRequired && (
             <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-3.5 text-xs text-blue-900 leading-relaxed">

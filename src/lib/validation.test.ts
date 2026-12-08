@@ -25,6 +25,7 @@ test('sanitizeHttpUrl allows safe URLs and blocks javascript/data URIs', () => {
 test('isSafeAssetUrl validates internal assets and blocks traversal', () => {
   assert.equal(isSafeAssetUrl('/uploads/logo.png'), true);
   assert.equal(isSafeAssetUrl('/src/assets/images/hero.jpg'), true);
+  assert.equal(isSafeAssetUrl('/assets/aistudio/WhatsApp_Image_2026-12-07_at_6.01.22_PM_2f091f81.jpeg'), true);
   assert.equal(isSafeAssetUrl('/uploads/../secret.txt'), false);
   assert.equal(isSafeAssetUrl('javascript:alert(1)'), false);
 });
