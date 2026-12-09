@@ -8,6 +8,7 @@ import { HeroSection } from './HeroSection';
 import { NexoraLogo } from './NexoraLogo';
 import { PricingSection } from './PricingSection';
 import { ProjectsSection } from './ProjectsSection';
+import { ProcessSection } from './ProcessSection';
 import { ServicesSection } from './ServicesSection';
 import { SidebarNav } from './SidebarNav';
 import { WhyChooseSection } from './WhyChooseSection';
@@ -100,7 +101,7 @@ export function PublicSite({ siteData, onNavigateAdmin }: PublicSiteProps) {
   const { sectionsEnabled } = siteData.settings;
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="public-site min-h-screen bg-[#050b19] text-slate-100">
       {/* Subtle Desktop Mouse-Following Blue Glow */}
       {cursorPos && (
         <div
@@ -160,6 +161,8 @@ export function PublicSite({ siteData, onNavigateAdmin }: PublicSiteProps) {
             }
           />
         )}
+
+        {sectionsEnabled.services && <ProcessSection />}
 
         {sectionsEnabled.pricing && (
           <PricingSection

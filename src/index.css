@@ -21,6 +21,62 @@
   }
 }
 
+/* Unified cinematic palette for the public site; admin remains independently styled. */
+.public-site {
+  background: #050b19;
+  color: #e8eefb;
+}
+.public-site #services,
+.public-site #about,
+.public-site #why-choose-us,
+.public-site #pricing {
+  color: #e8eefb;
+  background-color: #070f20;
+  border-color: rgba(96, 165, 250, .14);
+}
+.public-site #services {
+  background-image: radial-gradient(ellipse at 78% 0%, rgba(29,78,216,.19), transparent 42%), linear-gradient(180deg,#080f20,#060c19);
+}
+.public-site #about { background-image: linear-gradient(120deg,#09152a,#070f20 65%,#0a1831); }
+.public-site #why-choose-us { background-image: linear-gradient(180deg,#070f20,#09152a); }
+.public-site #pricing { background-image: linear-gradient(180deg,#080f20,#050b19); }
+.public-site #services h2, .public-site #about h2, .public-site #why-choose-us h2,
+.public-site #pricing h2, .public-site #services h3, .public-site #about h3,
+.public-site #why-choose-us h3, .public-site #pricing h3 { color: #f5f8ff; }
+.public-site #services p:not([class*="text-blue"]), .public-site #about p:not([class*="text-blue"]),
+.public-site #why-choose-us p:not([class*="text-blue"]), .public-site #pricing p:not([class*="text-blue"]) { color: #aab8cf; }
+.public-site #services article, .public-site #why-choose-us article,
+.public-site #why-choose-us .grid > div:not([class*="group"]) {
+  border-color: rgba(96,165,250,.19);
+  background-color: rgba(12,25,49,.82);
+  box-shadow: 0 18px 55px rgba(0,0,0,.18);
+}
+.public-site #services article:hover, .public-site #why-choose-us .grid > div:hover {
+  border-color: rgba(103,232,249,.48);
+  box-shadow: 0 24px 60px rgba(8,55,145,.2);
+}
+.public-site #services article h3, .public-site #why-choose-us h3 { color: #f4f8ff; }
+.public-site #services article p, .public-site #why-choose-us .grid p { color: #afbdd2; }
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) {
+  border-color: rgba(96,165,250,.2);
+  background: rgba(11,24,47,.9);
+  color: #eef4ff;
+}
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) p,
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) li { color: #afbdd2; }
+.public-site #about img { filter: saturate(.88); }
+.public-site section[id] { scroll-margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-site #services article, .public-site #why-choose-us .grid > div,
+  .public-site #pricing .grid > div { animation: card-arrive .65s both; }
+  .public-site #services article:nth-child(2), .public-site #why-choose-us .grid > div:nth-child(2),
+  .public-site #pricing .grid > div:nth-child(2) { animation-delay: .08s; }
+  .public-site #services article:nth-child(3), .public-site #why-choose-us .grid > div:nth-child(3),
+  .public-site #pricing .grid > div:nth-child(3) { animation-delay: .16s; }
+}
+@keyframes card-arrive { from { opacity: .35; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
 @keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px);
