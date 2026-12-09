@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Unified cinematic palette for the public site; admin remains independently styled. */
+.public-site {
+  background: #050b19;
+  color: #e8eefb;
+}
+.public-site #services,
+.public-site #about,
+.public-site #why-choose-us,
+.public-site #pricing {
+  color: #e8eefb;
+  background-color: #070f20;
+  border-color: rgba(96, 165, 250, .14);
+}
+.public-site #services {
+  background-image: radial-gradient(ellipse at 78% 0%, rgba(29,78,216,.19), transparent 42%), linear-gradient(180deg,#080f20,#060c19);
+}
+.public-site #about { background-image: linear-gradient(120deg,#09152a,#070f20 65%,#0a1831); }
+.public-site #why-choose-us { background-image: linear-gradient(180deg,#070f20,#09152a); }
+.public-site #pricing { background-image: linear-gradient(180deg,#080f20,#050b19); }
+.public-site #services h2, .public-site #about h2, .public-site #why-choose-us h2,
+.public-site #pricing h2, .public-site #services h3, .public-site #about h3,
+.public-site #why-choose-us h3, .public-site #pricing h3 { color: #f5f8ff; }
+.public-site #services p:not([class*="text-blue"]), .public-site #about p:not([class*="text-blue"]),
+.public-site #why-choose-us p:not([class*="text-blue"]), .public-site #pricing p:not([class*="text-blue"]) { color: #aab8cf; }
+.public-site #services article, .public-site #why-choose-us article,
+.public-site #why-choose-us .grid > div:not([class*="group"]) {
+  border-color: rgba(96,165,250,.19);
+  background-color: rgba(12,25,49,.82);
+  box-shadow: 0 18px 55px rgba(0,0,0,.18);
+}
+.public-site #services article:hover, .public-site #why-choose-us .grid > div:hover {
+  border-color: rgba(103,232,249,.48);
+  box-shadow: 0 24px 60px rgba(8,55,145,.2);
+}
+.public-site #services article h3, .public-site #why-choose-us h3 { color: #f4f8ff; }
+.public-site #services article p, .public-site #why-choose-us .grid p { color: #afbdd2; }
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) {
+  border-color: rgba(96,165,250,.2);
+  background: rgba(11,24,47,.9);
+  color: #eef4ff;
+}
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) p,
+.public-site #pricing .grid > div:not([class*="from-[#071530]"]) li { color: #afbdd2; }
+.public-site #about img { filter: saturate(.88); }
+.public-site section[id] { scroll-margin-top: 1.5rem; }
+
+.nexora-hero { min-height: max(760px, 100svh); }
+.nexora-hero-glow {
+  background:
+    radial-gradient(ellipse at 77% 47%, rgba(20,91,255,.23), transparent 39%),
+    radial-gradient(ellipse at 12% 88%, rgba(0,180,255,.09), transparent 35%),
+    linear-gradient(115deg, #030916 0%, #07132a 52%, #030916 100%);
+}
+.nexora-hero-accent {
+  color: transparent;
+  background: linear-gradient(100deg,#d8e7ff 4%,#63a5ff 48%,#71ecff 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 10px 45px rgba(43,120,255,.16));
+}
+.nexora-visual-frame { transform: perspective(1200px) rotateY(-7deg) rotateX(2deg); }
+.nexora-visual-frame img { filter: saturate(1.12) contrast(1.04); }
+.nexora-orbit {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: min(55vw, 680px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(111,174,255,.13);
+  border-radius: 50%;
+  transform: translate(-37%,-50%);
+  box-shadow: inset 0 0 80px rgba(20,91,255,.04), 0 0 90px rgba(20,91,255,.06);
+}
+.nexora-orbit-two { width: min(43vw, 520px); border-color: rgba(99,229,255,.14); transform: translate(-28%,-50%); }
+.nexora-float-note { animation: note-float 5s ease-in-out infinite; }
+@keyframes note-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (max-width: 1023px) {
+  .nexora-hero { min-height: auto; }
+  .nexora-visual-frame { transform: none; }
+  .nexora-orbit { width: min(80vw, 500px); transform: translate(-50%,-50%); }
+  .nexora-orbit-two { width: min(64vw, 400px); transform: translate(-50%,-50%); }
+}
+@media (max-width: 639px) {
+  .nexora-hero { padding-bottom: 0; }
+  .nexora-float-note { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-site #services article, .public-site #why-choose-us .grid > div,
+  .public-site #pricing .grid > div { animation: card-arrive .65s both; }
+  .public-site #services article:nth-child(2), .public-site #why-choose-us .grid > div:nth-child(2),
+  .public-site #pricing .grid > div:nth-child(2) { animation-delay: .08s; }
+  .public-site #services article:nth-child(3), .public-site #why-choose-us .grid > div:nth-child(3),
+  .public-site #pricing .grid > div:nth-child(3) { animation-delay: .16s; }
+}
+@keyframes card-arrive { from { opacity: .35; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gradientDrift {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-gradient-drift {
+  animation: gradientDrift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-gradient-drift,
+  .nexora-float-note {
+    animation: none !important;
+  }
+}
